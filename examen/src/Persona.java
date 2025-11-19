@@ -2,33 +2,15 @@ public class Persona {
     private String nombre;
     private int edad;
     private float pesoPersona;
-    Persona(String nombre, int edad, float peso){
-        this.edad=edad;
-        this.nombre=nombre;
-        this.pesoPersona=peso;
-    }
 
-    public float getPesoPersona() {
-        return pesoPersona;
-    }
-
-    public int getEdad() {
-        return edad;
-    }
-
-    public String getNombre() {
-        return nombre;
-    }
-
-    public void setEdad(int edad) {
-        this.edad = edad;
-    }
-
-    public void setNombre(String nombre) {
+    public Persona(String nombre, int edad, float peso) {
         this.nombre = nombre;
+        this.edad = edad;
+        this.pesoPersona = peso;
     }
 
-    public void setPesoPersona(float pesoPersona) {
-        this.pesoPersona = pesoPersona;
+    @Override
+    public String toString() {
+        return nombre + " (" + edad + " años, " + pesoPersona + "kg)";
     }
 }

@@ -2,56 +2,33 @@ public class Linea {
     private String color;
     private Persona[] filaPersonas;
     private Cabina[] cabinas;
+    private int cantidadPersonasFila;
     private int cantidadCabinas;
 
-    Linea(String color){
-        this.color=color;
-        this.cantidadCabinas=0;
-        Cabina[] cabinas =new Cabina[50];
-        Persona[] filaPersonas = new Persona[50];
-    }
-    void agregarCabinas(int nroCabina){
-        Cabina c = new Cabina(nroCabina);
-        cantidadCabinas++;
-        cabinas[cabinas.length]=c;
-
-    }
-    void agregarPersona(Persona p){
-        filaPersonas[filaPersonas.length]=p;
+    public Linea(String color) {
+        this.color = color;
+        this.filaPersonas = new Persona[50];
+        this.cabinas = new Cabina[20];
+        this.cantidadPersonasFila = 0;
+        this.cantidadCabinas = 0;
     }
 
-    public String getColor() {
-        return color;
-    }
-
-    public int getCantidadCabinas() {
-        return cantidadCabinas;
-    }
-    void agregarPersonaCabX(Persona p, int nroCab){
-        for (int i = 1; i<=cantidadCabinas;i++){
-            if(i==nroCab){
-                if (cabinas[i].getPersonasAbordo().length<=10 && cabinas[i].ObtenerPeso()<=850){
-                    cabinas[i].agregarPersona(p);
-                }
-            }
-        }
-    }
-    void verificar(){
-        for (int i =1; i<=cantidadCabinas;i++){
-            if (!(cabinas[i].getPersonasAbordo().length<=10 && cabinas[i].ObtenerPeso()<=850)){
-                System.out.println("No cumple con las reglas");
-            }
-            else {
-                System.out.println("Cumple con las reglas");
-            }
+    public void agregarPersona(Persona p) {
+        if (cantidadPersonasFila < filaPersonas.length) {
+            filaPersonas[cantidadPersonasFila++] = p;
+        } else {
+            System.out.println("Fila llena en linea " + color);
         }
     }
 
-    public Cabina[] getCabinas() {
-        return cabinas;
+    public void agregarCabina(int nroCabina) {
+        if (cantidadCabinas < cabinas.length) {
+            cabinas[cantidadCabinas++] = new Cabina(nroCabina);
+        }
     }
 
-    public Persona[] getFilaPersonas() {
-        return filaPersonas;
+    @Override
+    public String toString() {
+        return "Línea " + color + " | Personas en fila: " + cantidadPersonasFila + " | Cabinas: " + cantidadCabinas;
     }
 }

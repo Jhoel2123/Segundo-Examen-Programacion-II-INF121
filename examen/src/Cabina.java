@@ -1,29 +1,28 @@
 public class Cabina {
     private int nroCabina;
     private Persona[] personasAbordo;
-    Cabina(int nroCabina){
-        this.nroCabina=nroCabina;
-        Persona[] personasAbordo = new Persona[50];
-    }
-    public void agregarPersona(Persona p){
-        personasAbordo[obtenerNroPersonas()]=p;
-    }
-    public int obtenerNroPersonas(){
-        return personasAbordo.length;
+    private int cantidadPersonas;
+
+    public Cabina(int nroCabina) {
+        this.nroCabina = nroCabina;
+        this.personasAbordo = new Persona[10];
+        this.cantidadPersonas = 0;
     }
 
-    public int getNroCabina() {
-        return nroCabina;
-    }
-
-    public Persona[] getPersonasAbordo() {
-        return personasAbordo;
-    }
-    float ObtenerPeso(){
-        float c=0;
-        for (int i =1; i<personasAbordo.length;i++){
-            c = c+ personasAbordo[i].getPesoPersona();
+    public void agregarPersona(Persona p) {
+        if (cantidadPersonas < personasAbordo.length) {
+            personasAbordo[cantidadPersonas++] = p;
+        } else {
+            System.out.println("Cabina " + nroCabina + " llena");
         }
-        return c;
+    }
+
+    @Override
+    public String toString() {
+        String s = "Cabina " + nroCabina + ": ";
+        for (int i = 0; i < cantidadPersonas; i++) {
+            s += personasAbordo[i] + " ";
+        }
+        return s;
     }
 }

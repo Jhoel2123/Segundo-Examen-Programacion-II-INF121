@@ -1,24 +1,48 @@
 public class MiTeleferico {
     private Linea[] lineas;
-    private float cantidadIngresos[];
+    private float cantidadIngresos;
+    private int cantidadLineas;
 
-    MiTeleferico(){
-        Linea[] lineas = new Linea[50];
-        lineas[1]=new Linea("Rojo");
-        lineas[2]=new Linea("Amarillo");
-        lineas[3]=new Linea("Verde");
+    public MiTeleferico() {
+        this.lineas = new Linea[10];
+        this.cantidadLineas = 0;
+        this.cantidadIngresos = 0;
     }
-    void agregarPersonaFila(Persona p, String linea){
-        for (int i=1; i<=3; i++){
-        if (lineas[i].getColor()==linea){
-            lineas[i].agregarPersona(p);}
+
+    public void agregarLinea(String color) {
+        if (cantidadLineas < lineas.length) {
+            lineas[cantidadLineas++] = new Linea(color);
         }
     }
-    void agregarCabina(String linea){
-        for (int i =1;i<=3;i++){
-            if (lineas[i].getColor()==linea){
-                lineas[i].agregarCabinas(lineas[i].getCantidadCabinas()+1);
+
+    public void agregarPersonaFila(Persona p, String colorLinea) {
+        for (int i = 0; i < cantidadLineas; i++) {
+            if (lineas[i].toString().contains(colorLinea)) {
+                lineas[i].agregarPersona(p);
+                cantidadIngresos += 3.0;  // ejemplo
+                return;
             }
         }
+        System.out.println("No existe la línea: " + colorLinea);
+    }
+
+    public void agregarCabina(String colorLinea) {
+        for (int i = 0; i < cantidadLineas; i++) {
+            if (lineas[i].toString().contains(colorLinea)) {
+                lineas[i].agregarCabina(i + 1);
+                return;
+            }
+        }
+        System.out.println("No existe la línea: " + colorLinea);
+    }
+
+    @Override
+    public String toString() {
+        String s = "Mi Teleférico:\n";
+        for (int i = 0; i < cantidadLineas; i++) {
+            s += lineas[i].toString() + "\n";
+        }
+        s += "Ingresos: Bs. " + cantidadIngresos;
+        return s;
     }
 }
